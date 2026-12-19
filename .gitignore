@@ -1,0 +1,12 @@
+node_modules/
+.DS_Store
+.env
+.env.*
+coverage/
+*.log
+demo-script.*
+*-demo-script.*
+submission-checklist.*
+SUBMISSION_CHECKLIST.md
+docs/DEMO_SCRIPT.md
+docs/*SUBMISSION*.md

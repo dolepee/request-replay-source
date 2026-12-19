@@ -1,0 +1,36 @@
+modules:
+  jira:projectPage:
+    - key: request-replay
+      title: Request Replay
+      resource: main
+      render: native
+      resolver:
+        function: resolver
+      displayConditions:
+        projectType: service_desk
+        hasProjectPermission: ADMINISTER_PROJECTS
+  function:
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+permissions:
+  scopes:
+    - read:servicedesk-request
+    - write:servicedesk-request
+    - read:permission:jira
+    - storage:app
+app:
+  # Placeholder only. Use your own Forge app registration before any deployment.
+  id: ari:cloud:ecosystem::app/00000000-0000-4000-8000-000000000000
+  runtime:
+    name: nodejs24.x
+  storage:
+    entities:
+      - name: replay-workspace
+        attributes:
+          revision:
+            type: integer
+          state:
+            type: any
